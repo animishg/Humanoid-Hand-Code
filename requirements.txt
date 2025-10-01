@@ -1,0 +1,23 @@
+cat > requirements.txt <<'TXT'
+opencv-python
+mediapipe
+pyserial
+picamera2
+TXT
+
+cat > README.md <<'MD'
+# Humanoid Hand Project
+
+Arduino + Raspberry Pi based robotic hand with vision tracking using MediaPipe.
+
+## Structure
+- `arduino/humanoid_hand.ino` — Arduino servo driver (thumb, index, middle, ring, pinky).
+- `raspberrypi/finalhumanoid.py` — Main real-time tracking → servo control.
+- `raspberrypi/servo_test.py` — Serial servo test.
+- `raspberrypi/hand_test_cam_only.py` — Camera + hand landmarks test.
+- `requirements.txt` — Python deps.
+
+## Run
+```bash
+pip install -r requirements.txt
+python raspberrypi/finalhumanoid.py
